@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lonexs Shop — Панель управления</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Анимированный фон с частицами */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .gradient-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: gradientMove 20s infinite alternate;
+        }
+
+        .circle-purple {
+            width: 400px;
+            height: 400px;
+            background: rgba(147, 51, 234, 0.3);
+            top: -200px;
+            right: -200px;
+        }
+
+        .circle-blue {
+            width: 500px;
+            height: 500px;
+            background: rgba(59, 130, 246, 0.3);
+            bottom: -250px;
+            left: -250px;
+            animation-delay: -5s;
+        }
+
+        .circle-pink {
+            width: 300px;
+            height: 300px;
+            background: rgba(236, 72, 153, 0.3);
+            bottom: 100px;
+            right: 100px;
+            animation-delay: -10s;
+        }
+
+        @keyframes gradientMove {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.2); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Верхняя панель */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.5s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #60a5fa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #c084fc, #60a5fa);
+            border-radius: 3px;
+            animation: lineWidth 2s infinite;
+        }
+
+        @keyframes lineWidth {
+            0%, 100% { width: 50px; }
+            50% { width: 100px; }
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .admin-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #c084fc, #60a5fa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(192, 132, 252, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Статистика */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            animation: cardAppear 0.6s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, #c084fc, #60a5fa);
+            animation: heightPulse 2s infinite;
+        }
+
+        @keyframes heightPulse {
+            0%, 100% { height: 100%; }
+            50% { height: 80%; }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-title {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #c084fc, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            animation: countUp 1s ease;
+        }
+
+        @keyframes countUp {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .stat-change {
+            color: #4ade80;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Основной контент */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Чат */
+        .chat-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            animation: slideLeft 0.7s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes slideLeft {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c084fc, #60a5fa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .chat-clear {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .chat-clear:hover {
+            transform: rotate(5deg) scale(1.05);
+            box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .chat-messages {
+            height: 450px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .chat-message {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #c084fc;
+            animation: messageSlide 0.5s ease;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes messageSlide {
+            from { transform: translateX(-10px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .chat-message:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(192, 132, 252, 0.2);
+        }
+
+        .chat-message.ai {
+            border-left-color: #f472b6;
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.1), rgba(255, 255, 255, 0.05));
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .message-author {
+            font-weight: 700;
+            color: #c084fc;
+            font-size: 14px;
+        }
+
+        .chat-message.ai .message-author {
+            color: #f472b6;
+        }
+
+        .message-text {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .msg-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .msg-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .mute-btn {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+
+        .unmute-btn {
+            background: linear-gradient(135deg, #10b981, #34d399);
+        }
+
+        .ban-btn {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+        }
+
+        .unban-btn {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        }
+
+        .mod-btn {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        }
+
+        /* Пользователи онлайн */
+        .users-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            animation: slideRight 0.7s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes slideRight {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .users-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .users-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c084fc, #60a5fa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .users-count {
+            background: linear-gradient(135deg, #c084fc, #60a5fa);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .users-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: userAppear 0.5s ease;
+            transition: all 0.3s;
+        }
+
+        @keyframes userAppear {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .user-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transform: translateX(5px);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4ade80;
+            animation: blink 2s infinite;
+            box-shadow: 0 0 10px #4ade80;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: white;
+        }
+
+        .user-badge {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-mod {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: white;
+        }
+
+        .badge-muted {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: white;
+        }
+
+        .badge-banned {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: white;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .user-mute, .user-unmute, .user-ban, .user-unban, .user-mod {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .user-mute:hover, .user-unmute:hover, .user-ban:hover, .user-unban:hover, .user-mod:hover {
+            transform: translateY(-2px);
+        }
+
+        .user-mute {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+
+        .user-unmute {
+            background: linear-gradient(135deg, #10b981, #34d399);
+        }
+
+        .user-ban {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+        }
+
+        .user-unban {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        }
+
+        .user-mod {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        }
+
+        /* Забаненные пользователи */
+        .banned-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            animation: fadeUp 0.8s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .banned-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .banned-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .banned-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 15px;
+            border-left: 5px solid #ef4444;
+            animation: bannedAppear 0.5s ease;
+        }
+
+        @keyframes bannedAppear {
+            from { transform: translateX(-10px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .banned-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .banned-name {
+            font-weight: 700;
+            color: white;
+            font-size: 16px;
+        }
+
+        .banned-time {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+        }
+
+        .banned-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .banned-unban {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .banned-unban:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Управление товарами */
+        .products-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            animation: fadeUp 0.8s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes fadeUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .add-product-btn {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .add-product-btn:hover {
+            transform: translateY(-2px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            animation: productAppear 0.6s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes productAppear {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(192, 132, 252, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+            border-color: rgba(192, 132, 252, 0.5);
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-edit, .product-delete {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .product-edit {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        }
+
+        .product-delete {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+        }
+
+        .product-edit:hover, .product-delete:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Статистика посещений */
+        .visitors-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            animation: fadeUp 0.9s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .visitors-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .visitor-stat {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            transition: all 0.3s;
+            animation: statPulse 2s infinite;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes statPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .visitor-stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(192, 132, 252, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .visitor-value {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .visitor-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: modalFade 0.3s ease;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 35px;
+            max-width: 500px;
+            width: 90%;
+            animation: modalSlide 0.4s ease;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c084fc, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .modal-input:focus {
+            border-color: #c084fc;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.2);
+        }
+
+        .modal-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .modal-btn.save {
+            background: linear-gradient(135deg, #10b981, #34d399);
+        }
+
+        .modal-btn.cancel {
+            background: linear-gradient(135deg, #6b7280, #9ca3af);
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            display: none;
+            animation: notificationSlide 0.3s ease;
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.3);
+            z-index: 2000;
+            font-weight: 500;
+        }
+
+        @keyframes notificationSlide {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #c084fc, #60a5fa);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #60a5fa, #c084fc);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .visitors-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .logo::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="gradient-circle circle-purple"></div>
+        <div class="gradient-circle circle-blue"></div>
+        <div class="gradient-circle circle-pink"></div>
+    </div>
+
+    <div class="container">
+        <!-- Верхняя панель -->
+        <div class="header">
+            <div class="logo">Lonexs Shop — Панель управления</div>
+            <div class="admin-info">
+                <div class="admin-avatar">A</div>
+                <button class="logout-btn" onclick="logout()">🚪 Выйти</button>
+            </div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-title">За час</div>
+                <div class="stat-value" id="hourlyVisitors">0</div>
+                <div class="stat-change">📈 +12%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">За день</div>
+                <div class="stat-value" id="dailyVisitors">0</div>
+                <div class="stat-change">📈 +8%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Всего</div>
+                <div class="stat-value" id="totalVisitors">0</div>
+                <div class="stat-change">📈 +25%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Сейчас онлайн</div>
+                <div class="stat-value" id="onlineNow">0</div>
+                <div class="stat-change">⚡ Активные</div>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="main-content">
+            <!-- Чат -->
+            <div class="chat-panel">
+                <div class="chat-header">
+                    <div class="chat-title">💬 Модерация чата</div>
+                    <div class="chat-actions">
+                        <button class="chat-clear" onclick="clearChat()">🗑️ Очистить чат</button>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Сообщения будут загружаться сюда -->
+                </div>
+            </div>
+
+            <!-- Пользователи онлайн -->
+            <div class="users-panel">
+                <div class="users-header">
+                    <div class="users-title">👥 Онлайн</div>
+                    <div class="users-count" id="onlineCount">0</div>
+                </div>
+                <div class="users-list" id="usersList">
+                    <!-- Список пользователей -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Забаненные пользователи -->
+        <div class="banned-panel">
+            <div class="banned-header">
+                <div class="users-title">🚫 Забаненные пользователи</div>
+            </div>
+            <div class="banned-list" id="bannedList">
+                <!-- Список забаненных -->
+            </div>
+        </div>
+
+        <!-- Управление товарами -->
+        <div class="products-panel">
+            <div class="products-header">
+                <div class="users-title">🛍️ Товары</div>
+                <button class="add-product-btn" onclick="showAddProductModal()">➕ Добавить товар</button>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Товары будут загружаться сюда -->
+            </div>
+        </div>
+
+        <!-- Статистика посещений -->
+        <div class="visitors-panel">
+            <div class="users-title">📊 Детальная статистика</div>
+            <div class="visitors-stats">
+                <div class="visitor-stat">
+                    <div class="visitor-value" id="visitorsHour">0</div>
+                    <div class="visitor-label">За последний час</div>
+                </div>
+                <div class="visitor-stat">
+                    <div class="visitor-value" id="visitorsDay">0</div>
+                    <div class="visitor-label">За сегодня</div>
+                </div>
+                <div class="visitor-stat">
+                    <div class="visitor-value" id="visitorsTotal">0</div>
+                    <div class="visitor-label">За все время</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления товара -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-title">➕ Добавить товар</div>
+            <input type="text" class="modal-input" id="productTitle" placeholder="Название товара">
+            <textarea class="modal-input" id="productDesc" placeholder="Описание товара" rows="4"></textarea>
+            <input type="number" class="modal-input" id="productPrice" placeholder="Цена">
+            <input type="text" class="modal-input" id="productImage" placeholder="URL изображения">
+            <select class="modal-input" id="productBadge">
+                <option value="">Без бейджа</option>
+                <option value="Популярный">🔥 Популярный</option>
+                <option value="Новинка">✨ Новинка</option>
+                <option value="Летнее издание">🌴 Летнее издание</option>
+            </select>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" onclick="hideModal()">Отмена</button>
+                <button class="modal-btn save" onclick="saveProduct()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомление -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // ========== СОСТОЯНИЕ ==========
+        let products = JSON.parse(localStorage.getItem('shopProducts')) || [
+            {
+                id: 1,
+                title: 'Black Russia 2023',
+                description: '- Фул автосалон.\n- Донат меню.\n- Кнопки взаимодействия.\n- Кнопки с машиной.\n- Выбор места появления.\n- Метка ЗЗ.\n- На карте 0 дыр.\n- Кеш без авторства',
+                price: 300,
+                image: 'https://i.postimg.cc/NFqfmgWW/photo-2026-01-29-15-57-25.jpg',
+                badge: 'Популярный'
+            },
+            {
+                id: 2,
+                title: 'Black Russia 2026',
+                description: '* 🃏Black Jack\n* 📅Календарь\n* 🔑Регистрация\n* 🛠Крафт\n* 🛡 Зеленые зоны\n* 💎AZ\n* ⛽️АЗС\n* 📦Контейнеры\n* 🏛 Фракции\n* 🎮ПК Клуб\n* 🏡Рублевка\n* 📍GPS\n* 🚘Авторынок\n* 👁Админ Спек\n* 🚀/fly',
+                price: 450,
+                image: 'https://i.postimg.cc/NjpMSvH5/photo-2026-01-20-18-33-27.jpg',
+                badge: 'Новинка'
+            },
+            {
+                id: 3,
+                title: 'Black Russia Leto 2026',
+                description: '🌴 Летнее обновление! Уникальные пляжные локации, новые летние квесты, акции и ивенты. Обновленная экономика, кастомные машины и яркая цветовая гамма. Встречай лето в стиле Black Russia!',
+                price: 350,
+                image: 'https://i.postimg.cc/HkxHJcr0/photo-2026-02-15-12-20-36.jpg',
+                badge: 'Летнее издание'
+            }
+        ];
+
+        let chatMessages = JSON.parse(localStorage.getItem('chatMessages')) || [];
+        let bannedUsers = JSON.parse(localStorage.getItem('bannedUsers')) || [];
+        let mutedUsers = JSON.parse(localStorage.getItem('mutedUsers')) || [];
+        let moderators = JSON.parse(localStorage.getItem('moderators')) || ['admin'];
+        let visitors = JSON.parse(localStorage.getItem('visitors')) || {
+            total: 0,
+            daily: 0,
+            hourly: 0,
+            lastReset: Date.now()
+        };
+        let onlineUsers = [];
+
+        // ========== СИНХРОНИЗАЦИЯ С ОСНОВНЫМ САЙТОМ ==========
+        function syncWithMainSite() {
+            // Синхронизируем товары
+            localStorage.setItem('shopProducts', JSON.stringify(products));
+            
+            // Синхронизируем сообщения чата
+            localStorage.setItem('chatMessages', JSON.stringify(chatMessages));
+            
+            // Синхронизируем баны
+            localStorage.setItem('bannedUsers', JSON.stringify(bannedUsers));
+            
+            // Синхронизируем муты
+            localStorage.setItem('mutedUsers', JSON.stringify(mutedUsers));
+            
+            // Синхронизируем модераторов
+            localStorage.setItem('moderators', JSON.stringify(moderators));
+            
+            // Синхронизируем статистику посещений
+            localStorage.setItem('visitors', JSON.stringify(visitors));
+            
+            console.log('✅ Данные синхронизированы с основным сайтом');
+        }
+
+        // ========== СТАТИСТИКА ПОСЕЩЕНИЙ ==========
+        function updateVisitorsStats() {
+            const now = Date.now();
+            
+            // Сброс счетчиков
+            if (now - visitors.lastReset > 3600000) { // Прошел час
+                visitors.hourly = 0;
+            }
+            if (now - visitors.lastReset > 86400000) { // Прошел день
+                visitors.daily = 0;
+            }
+            
+            visitors.lastReset = now;
+            syncWithMainSite();
+            
+            document.getElementById('hourlyVisitors').textContent = visitors.hourly;
+            document.getElementById('dailyVisitors').textContent = visitors.daily;
+            document.getElementById('totalVisitors').textContent = visitors.total;
+            
+            document.getElementById('visitorsHour').textContent = visitors.hourly;
+            document.getElementById('visitorsDay').textContent = visitors.daily;
+            document.getElementById('visitorsTotal').textContent = visitors.total;
+        }
+
+        // ========== ЧАТ ==========
+        function loadChatMessages() {
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = '';
+            
+            // Показываем только сообщения от незабаненных пользователей
+            const activeMessages = chatMessages.filter(msg => {
+                if (msg.author === 'Lonexs Ai') return true;
+                return !bannedUsers.some(b => b.name === msg.author && b.until > Date.now());
+            });
+            
+            activeMessages.slice(-50).forEach((msg, index) => {
+                if (!msg.author) return;
+                
+                const isMuted = mutedUsers.some(m => m.name === msg.author && m.until > Date.now());
+                
+                const msgEl = document.createElement('div');
+                msgEl.className = `chat-message ${msg.author === 'Lonexs Ai' ? 'ai' : ''}`;
+                msgEl.innerHTML = `
+                    <div class="message-header">
+                        <span class="message-author">${escapeHtml(msg.author)} ${isMuted ? '🔇' : ''}</span>
+                        <span>${msg.time || new Date().toLocaleTimeString()}</span>
+                    </div>
+                    <div class="message-text">${escapeHtml(msg.text || '')}</div>
+                    ${msg.author !== 'Lonexs Ai' ? `
+                        <div class="message-actions">
+                            ${isMuted ? 
+                                `<button class="msg-btn unmute-btn" onclick="unmuteUser('${msg.author}')">🔊 Снять мут</button>` : 
+                                `<button class="msg-btn mute-btn" onclick="muteUser('${msg.author}', 30)">🔇 Мут 30м</button>`
+                            }
+                            <button class="msg-btn ban-btn" onclick="banUser('${msg.author}', 24)">🚫 Бан 24ч</button>
+                            ${!moderators.includes(msg.author) ? `<button class="msg-btn mod-btn" onclick="makeModerator('${msg.author}')">👮 Сделать модом</button>` : ''}
+                        </div>
+                    ` : ''}
+                `;
+                container.appendChild(msgEl);
+            });
+        }
+
+        function clearChat() {
+            // Полностью очищаем чат (удаляем все сообщения)
+            chatMessages = [];
+            syncWithMainSite();
+            loadChatMessages();
+            updateOnlineUsers();
+            showNotification('✅ Чат полностью очищен');
+        }
+
+        // ========== УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ ==========
+        function updateOnlineUsers() {
+            // Получаем уникальных пользователей из чата (кроме AI и забаненных)
+            const chatUsers = [...new Set(chatMessages
+                .map(m => m.author)
+                .filter(a => a && a !== 'Lonexs Ai' && !isUserBanned(a)))];
+            
+            onlineUsers = chatUsers;
+            
+            const list = document.getElementById('usersList');
+            list.innerHTML = '';
+            
+            onlineUsers.forEach(user => {
+                const isMod = moderators.includes(user);
+                const isMuted = mutedUsers.some(m => m.name === user && m.until > Date.now());
+                
+                const userEl = document.createElement('div');
+                userEl.className = 'user-item';
+                userEl.innerHTML = `
+                    <div class="user-info">
+                        <span class="user-status"></span>
+                        <span class="user-name">${escapeHtml(user)}</span>
+                        ${isMod ? '<span class="user-badge badge-mod">Мод</span>' : ''}
+                        ${isMuted ? '<span class="user-badge badge-muted">Мут</span>' : ''}
+                    </div>
+                    <div class="user-actions">
+                        ${isMuted ? 
+                            `<button class="user-unmute" onclick="unmuteUser('${user}')">🔊</button>` : 
+                            `<button class="user-mute" onclick="muteUser('${user}', 30)">🔇</button>`
+                        }
+                        <button class="user-ban" onclick="banUser('${user}', 24)">🚫</button>
+                        ${!isMod ? `<button class="user-mod" onclick="makeModerator('${user}')">👮</button>` : ''}
+                    </div>
+                `;
+                list.appendChild(userEl);
+            });
+            
+            document.getElementById('onlineCount').textContent = onlineUsers.length;
+            document.getElementById('onlineNow').textContent = onlineUsers.length;
+            
+            // Обновляем список забаненных
+            loadBannedUsers();
+        }
+
+        function loadBannedUsers() {
+            const list = document.getElementById('bannedList');
+            list.innerHTML = '';
+            
+            const now = Date.now();
+            const activeBans = bannedUsers.filter(ban => ban.until > now);
+            
+            if (activeBans.length === 0) {
+                list.innerHTML = '<div style="color: rgba(255,255,255,0.5); text-align: center; padding: 20px;">Нет забаненных пользователей</div>';
+                return;
+            }
+            
+            activeBans.forEach(ban => {
+                const remaining = Math.floor((ban.until - now) / 1000);
+                const hours = Math.floor(remaining / 3600);
+                const minutes = Math.floor((remaining % 3600) / 60);
+                
+                const timeText = hours > 0 ? `${hours}ч ${minutes}м` : `${minutes}м`;
+                
+                const banEl = document.createElement('div');
+                banEl.className = 'banned-item';
+                banEl.innerHTML = `
+                    <div class="banned-info">
+                        <span class="banned-name">${escapeHtml(ban.name)}</span>
+                        <span class="banned-time">Осталось: ${timeText}</span>
+                    </div>
+                    <div class="banned-actions">
+                        <button class="banned-unban" onclick="unbanUser('${ban.name}')">🔓 Разбанить</button>
+                    </div>
+                `;
+                list.appendChild(banEl);
+            });
+        }
+
+        function isUserBanned(username) {
+            return bannedUsers.some(b => b.name === username && b.until > Date.now());
+        }
+
+        // Мут пользователя
+        function muteUser(username, minutes) {
+            const until = Date.now() + minutes * 60 * 1000;
+            
+            // Удаляем старый мут если был
+            mutedUsers = mutedUsers.filter(m => m.name !== username);
+            
+            // Добавляем новый
+            mutedUsers.push({
+                name: username,
+                until: until
+            });
+            
+            syncWithMainSite();
+            
+            // Добавляем сообщение в чат от AI
+            const aiMessage = {
+                author: 'Lonexs Ai',
+                text: `🔇 Пользователь ${username} получил мут на ${minutes} минут от администратора`,
+                time: new Date().toLocaleTimeString(),
+                isAI: true
+            };
+            chatMessages.push(aiMessage);
+            syncWithMainSite();
+            
+            loadChatMessages();
+            updateOnlineUsers();
+            showNotification(`Пользователь ${username} получил мут на ${minutes} минут`);
+        }
+
+        // Снять мут с пользователя
+        function unmuteUser(username) {
+            // Удаляем мут
+            mutedUsers = mutedUsers.filter(m => m.name !== username);
+            syncWithMainSite();
+            
+            // Добавляем сообщение в чат от AI
+            const aiMessage = {
+                author: 'Lonexs Ai',
+                text: `🔊 С пользователя ${username} снят мут администратором`,
+                time: new Date().toLocaleTimeString(),
+                isAI: true
+            };
+            chatMessages.push(aiMessage);
+            syncWithMainSite();
+            
+            loadChatMessages();
+            updateOnlineUsers();
+            showNotification(`С пользователя ${username} снят мут`);
+        }
+
+        // Бан пользователя
+        function banUser(username, hours) {
+            const until = Date.now() + hours * 60 * 60 * 1000;
+            
+            // Удаляем старый бан если был
+            bannedUsers = bannedUsers.filter(b => b.name !== username);
+            
+            // Добавляем новый
+            bannedUsers.push({
+                name: username,
+                until: until
+            });
+            
+            syncWithMainSite();
+            
+            // Добавляем сообщение в чат от AI
+            const aiMessage = {
+                author: 'Lonexs Ai',
+                text: `🚫 Пользователь ${username} забанен на ${hours} часов администратором`,
+                time: new Date().toLocaleTimeString(),
+                isAI: true
+            };
+            chatMessages.push(aiMessage);
+            syncWithMainSite();
+            
+            loadChatMessages();
+            updateOnlineUsers();
+            showNotification(`Пользователь ${username} забанен на ${hours} часов`);
+        }
+
+        // Разбан пользователя
+        function unbanUser(username) {
+            bannedUsers = bannedUsers.filter(b => b.name !== username);
+            syncWithMainSite();
+            
+            // Добавляем сообщение в чат от AI
+            const aiMessage = {
+                author: 'Lonexs Ai',
+                text: `🔓 Пользователь ${username} разбанен администратором`,
+                time: new Date().toLocaleTimeString(),
+                isAI: true
+            };
+            chatMessages.push(aiMessage);
+            syncWithMainSite();
+            
+            loadChatMessages();
+            updateOnlineUsers();
+            showNotification(`Пользователь ${username} разбанен`);
+        }
+
+        // Назначить модератора
+        function makeModerator(username) {
+            if (!moderators.includes(username)) {
+                moderators.push(username);
+                syncWithMainSite();
+                
+                const aiMessage = {
+                    author: 'Lonexs Ai',
+                    text: `👮 Пользователь ${username} назначен модератором чата`,
+                    time: new Date().toLocaleTimeString(),
+                    isAI: true
+                };
+                chatMessages.push(aiMessage);
+                syncWithMainSite();
+                
+                loadChatMessages();
+                updateOnlineUsers();
+                showNotification(`${username} теперь модератор`);
+            }
+        }
+
+        // Снять модератора
+        function removeModerator(username) {
+            moderators = moderators.filter(m => m !== username);
+            syncWithMainSite();
+            
+            showNotification(`${username} больше не модератор`);
+            updateOnlineUsers();
+        }
+
+        // ========== УПРАВЛЕНИЕ ТОВАРАМИ ==========
+        function loadProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${product.image}" class="product-image" alt="${product.title}">
+                    <div class="product-title">${escapeHtml(product.title)}</div>
+                    <div class="product-price">${product.price} ₽</div>
+                    <div class="product-actions">
+                        <button class="product-edit" onclick="editProduct(${product.id})">✏️ Редактировать</button>
+                        <button class="product-delete" onclick="deleteProduct(${product.id})">🗑️ Удалить</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        let editingProductId = null;
+
+        function showAddProductModal() {
+            editingProductId = null;
+            document.getElementById('productTitle').value = '';
+            document.getElementById('productDesc').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productImage').value = '';
+            document.getElementById('productBadge').value = '';
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                editingProductId = id;
+                document.getElementById('productTitle').value = product.title;
+                document.getElementById('productDesc').value = product.description;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productImage').value = product.image;
+                document.getElementById('productBadge').value = product.badge || '';
+                document.getElementById('productModal').classList.add('active');
+            }
+        }
+
+        function saveProduct() {
+            const title = document.getElementById('productTitle').value;
+            const desc = document.getElementById('productDesc').value;
+            const price = parseInt(document.getElementById('productPrice').value);
+            const image = document.getElementById('productImage').value;
+            const badge = document.getElementById('productBadge').value;
+            
+            if (!title || !desc || !price || !image) {
+                showNotification('Заполните все поля');
+                return;
+            }
+            
+            if (editingProductId) {
+                // Редактирование
+                const index = products.findIndex(p => p.id === editingProductId);
+                if (index !== -1) {
+                    products[index] = {
+                        ...products[index],
+                        title,
+                        description: desc,
+                        price,
+                        image,
+                        badge
+                    };
+                }
+                showNotification('✅ Товар обновлен');
+            } else {
+                // Добавление
+                const newId = Math.max(...products.map(p => p.id), 0) + 1;
+                products.push({
+                    id: newId,
+                    title,
+                    description: desc,
+                    price,
+                    image,
+                    badge
+                });
+                showNotification('✅ Товар добавлен');
+            }
+            
+            syncWithMainSite();
+            loadProducts();
+            hideModal();
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Вы уверены, что хотите удалить товар?')) {
+                products = products.filter(p => p.id !== id);
+                syncWithMainSite();
+                loadProducts();
+                showNotification('✅ Товар удален');
+            }
+        }
+
+        function hideModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        // ========== УВЕДОМЛЕНИЯ ==========
+        function showNotification(msg) {
+            const notification = document.getElementById('notification');
+            notification.textContent = msg;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // ========== ЭКРАНИРОВАНИЕ ==========
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ========== ВЫХОД ==========
+        function logout() {
+            if (confirm('Вы уверены, что хотите выйти?')) {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // ========== ИНИЦИАЛИЗАЦИЯ ==========
+        function init() {
+            // Загружаем данные
+            loadProducts();
+            loadChatMessages();
+            updateOnlineUsers();
+            updateVisitorsStats();
+            
+            // Обновляем статистику каждую минуту
+            setInterval(() => {
+                updateOnlineUsers();
+                updateVisitorsStats();
+            }, 60000);
+            
+            // Добавляем тестовое посещение
+            visitors.total++;
+            visitors.daily++;
+            visitors.hourly++;
+            syncWithMainSite();
+            updateVisitorsStats();
+            
+            console.log('✅ Панель управления инициализирована');
+        }
+
+        // Запуск
+        init();
+
+        // Делаем функции глобальными
+        window.muteUser = muteUser;
+        window.unmuteUser = unmuteUser;
+        window.banUser = banUser;
+        window.unbanUser = unbanUser;
+        window.makeModerator = makeModerator;
+        window.clearChat = clearChat;
+        window.showAddProductModal = showAddProductModal;
+        window.editProduct = editProduct;
+        window.deleteProduct = deleteProduct;
+        window.saveProduct = saveProduct;
+        window.hideModal = hideModal;
+        window.logout = logout;
+    </script>
+</body>
+</html>
